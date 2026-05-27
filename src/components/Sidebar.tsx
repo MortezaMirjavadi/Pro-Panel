@@ -14,6 +14,8 @@ export default function Sidebar() {
       className={`bg-desktop-sidebar border-l border-desktop-border flex flex-col transition-all duration-300 shrink-0 ${
         collapsed ? "w-16" : "w-56"
       }`}
+      role="complementary"
+      aria-label="نوار کناری"
     >
       {/* Logo / Brand */}
       <div className="h-14 flex items-center justify-between px-4 border-b border-desktop-border">
@@ -23,6 +25,7 @@ export default function Sidebar() {
         <button
           onClick={() => setCollapsed(!collapsed)}
           className="p-1.5 rounded-lg hover:bg-desktop-border/50 transition-colors"
+          aria-label={collapsed ? "باز کردن نوار کناری" : "بستن نوار کناری"}
         >
           {collapsed ? (
             <ChevronLeft className="w-4 h-4 text-desktop-text-muted" />
@@ -48,7 +51,7 @@ export default function Sidebar() {
       </div>
 
       {/* Navigation items */}
-      <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
+      <nav className="flex-1 p-2 space-y-1 overflow-y-auto" role="navigation" aria-label="برنامه‌ها">
         {apps.map((app) => {
           const Icon = app.icon ?? LayoutDashboard;
           return (
@@ -64,6 +67,7 @@ export default function Sidebar() {
               className={`flex items-center gap-3 w-full rounded-lg transition-colors hover:bg-desktop-border/50 ${
                 collapsed ? "justify-center p-3" : "px-3 py-2.5"
               }`}
+              aria-label={app.title}
               title={app.title}
             >
               <Icon className="w-5 h-5 text-desktop-text-muted shrink-0" />

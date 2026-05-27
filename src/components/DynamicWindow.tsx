@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useRef } from "react";
+import { Suspense, useCallback, useEffect, useRef } from "react";
 import { Rnd } from "react-rnd";
 import { Minus, Square, X, Copy, ExternalLink, ArrowRight } from "lucide-react";
 import { ErrorBoundary } from "react-error-boundary";
@@ -47,6 +47,14 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
   const isMobile = useIsMobile();
   const isActive = activeWindowId === win.id;
   const Component = featureRegistry.getComponent(win.componentName);
+  const windowRef = useRef<HTMLDivElement>(null);
+
+  /** Auto-focus this window when it becomes active */
+  useEffect(() => {
+    if (isActive && windowRef.current && !win.isMinimized) {
+      windowRef.current.focus();
+    }
+  }, [isActive, win.isMinimized]);
 
   /** Track pre-snap size during a drag operation */
   const preSnapSizeRef = useRef<WindowSize | null>(win.preSnapSize ?? null);
@@ -133,7 +141,12 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
 
     return (
       <div
-        className="fixed inset-0 z-50 flex flex-col bg-desktop-bg"
+        ref={windowRef}
+        role="dialog"
+        aria-label={win.title}
+        aria-modal="true"
+        tabIndex={-1}
+        className="fixed inset-0 z-50 flex flex-col bg-desktop-bg outline-none"
         style={{ zIndex: win.zIndex }}
         onMouseDown={handleMouseDown}
       >
@@ -142,6 +155,7 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
           <button
             onClick={() => closeWindow(win.id)}
             className="p-2 rounded-md hover:bg-black/10 transition-colors text-white"
+            aria-label="بستن پنجره"
           >
             <ArrowRight className="w-5 h-5" />
           </button>
@@ -193,7 +207,12 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
       className="absolute"
     >
       <div
-        className={`flex flex-col h-full rounded-xl overflow-hidden border transition-shadow duration-200 ${
+        ref={windowRef}
+        role="dialog"
+        aria-label={win.title}
+        aria-modal={win.isMaximized ? "true" : undefined}
+        tabIndex={-1}
+        className={`flex flex-col h-full rounded-xl overflow-hidden border transition-shadow duration-200 outline-none ${
           isActive
             ? "border-desktop-accent/60 shadow-xl shadow-desktop-accent/20"
             : "border-desktop-border shadow-lg shadow-black/10"
@@ -205,6 +224,8 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
           className={`window-drag-handle flex items-center justify-between px-4 h-10 shrink-0 select-none ${
             isActive ? "bg-desktop-accent" : "bg-desktop-surface border-b border-desktop-border"
           }`}
+          role="toolbar"
+          aria-label={`نوار عنوان ${win.title}`}
           onDoubleClick={handleMaximizeToggle}
         >
           <span className={`text-sm font-medium truncate ${isActive ? "text-white" : "text-desktop-text-muted"}`}>
@@ -217,6 +238,7 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
               className={`p-1.5 rounded-md transition-colors ${
                 isActive ? "hover:bg-black/10 text-white/90" : "hover:bg-desktop-border/50 text-desktop-text-muted"
               }`}
+              aria-label="باز کردن در تب جدید"
               title="باز کردن در تب جدید"
             >
               <ExternalLink className="w-3.5 h-3.5" />
@@ -226,6 +248,7 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
               className={`p-1.5 rounded-md transition-colors ${
                 isActive ? "hover:bg-black/10 text-white/90" : "hover:bg-desktop-border/50 text-desktop-text-muted"
               }`}
+              aria-label="حداقل کردن"
               title="Minimize"
             >
               <Minus className="w-3.5 h-3.5" />
@@ -235,6 +258,7 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
               className={`p-1.5 rounded-md transition-colors ${
                 isActive ? "hover:bg-black/10 text-white/90" : "hover:bg-desktop-border/50 text-desktop-text-muted"
               }`}
+              aria-label={win.isMaximized ? "بازگردانی" : "بزرگ‌نمایی"}
               title={win.isMaximized ? "Restore" : "Maximize"}
             >
               {win.isMaximized ? (
@@ -250,6 +274,7 @@ export default function DynamicWindow({ window: win }: DynamicWindowProps) {
                   ? "hover:bg-red-500 text-white/90"
                   : "hover:bg-red-500/20 text-red-400"
               }`}
+              aria-label="بستن"
               title="Close"
             >
               <X className="w-3.5 h-3.5" />

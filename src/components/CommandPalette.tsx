@@ -48,6 +48,9 @@ export default function CommandPalette() {
   return (
     <div
       className="fixed inset-0 z-palette flex items-start justify-center pt-[20vh] bg-black/50 backdrop-blur-sm"
+      role="dialog"
+      aria-label="پالت فرمان"
+      aria-modal="true"
       onClick={() => setPaletteOpen(false)}
     >
       <div onClick={(e) => e.stopPropagation()} className="w-full max-w-[560px] mx-4">
@@ -57,6 +60,7 @@ export default function CommandPalette() {
             <button
               onClick={() => setPaletteOpen(false)}
               className="absolute left-3 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-desktop-border/50"
+              aria-label="بستن پالت فرمان"
             >
               <X className="w-4 h-4 text-desktop-text-muted" />
             </button>

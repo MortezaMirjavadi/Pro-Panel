@@ -12,9 +12,13 @@ export default function Taskbar() {
   if (openWindows.length === 0) return null;
 
   return (
-    <div className="h-13 bg-desktop-taskbar border-t border-desktop-border flex items-center px-3 shrink-0 z-taskbar">
+    <div
+      className="h-13 bg-desktop-taskbar border-t border-desktop-border flex items-center px-3 shrink-0 z-taskbar"
+      role="toolbar"
+      aria-label="نوار وظیفه"
+    >
       {/* Scrollable window buttons */}
-      <div className="flex-1 flex items-center gap-2 overflow-x-auto scrollbar-hide min-w-0 py-1.5">
+      <div className="flex-1 flex items-center gap-2 overflow-x-auto scrollbar-hide min-w-0 py-1.5" role="tablist" aria-label="پنجره‌های باز">
         {openWindows.map((win) => {
           const Icon = featureRegistry.getIcon(win.componentName) ?? LayoutDashboard;
           const isActive = activeWindowId === win.id && !win.isMinimized;
@@ -36,6 +40,21 @@ export default function Taskbar() {
                     focusWindow(win.id);
                   }
                 }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    if (win.isMinimized) {
+                      restoreWindow(win.id);
+                    } else if (isActive) {
+                      minimizeWindow(win.id);
+                    } else {
+                      focusWindow(win.id);
+                    }
+                  }
+                }}
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`${win.title}${win.isMinimized ? " (حداقل شده)" : ""}`}
                 className={`
                   relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm transition-all shrink-0 max-w-[200px] border
                   ${isActive
@@ -77,6 +96,8 @@ export default function Taskbar() {
               ? "bg-desktop-accent text-white"
               : "text-desktop-text-muted hover:bg-desktop-surface hover:text-desktop-text"
           }`}
+          aria-label="نمایش دسکتاپ"
+          aria-pressed={showDesktop}
           title="نمایش دسکتاپ (Alt+D)"
         >
           <Monitor className="w-4 h-4" />
@@ -87,6 +108,7 @@ export default function Taskbar() {
         <button
           onClick={closeAllWindows}
           className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm text-desktop-text-muted hover:bg-red-500/20 hover:text-red-400 transition-colors"
+          aria-label="بستن همه پنجره‌ها"
           title="بستن همه پنجره‌ها"
         >
           <XCircle className="w-4 h-4" />
