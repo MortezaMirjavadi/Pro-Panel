@@ -4,6 +4,7 @@ import { Minus, Square, X, Copy, ExternalLink, ArrowRight } from "lucide-react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useWindowStore } from "../store";
 import { featureRegistry } from "../lib/FeatureRegistry";
+import { captureError } from "../lib/TelemetryService";
 import WindowSkeleton from "./WindowSkeleton";
 import WindowErrorFallback from "./WindowErrorFallback";
 import { useIsMobile } from "../lib/useIsMobile";
@@ -23,7 +24,16 @@ function WindowBody({ componentName }: { componentName: string }) {
   if (!Component) return null;
 
   return (
-    <ErrorBoundary FallbackComponent={WindowErrorFallback} onReset={() => {}}>
+    <ErrorBoundary
+      FallbackComponent={WindowErrorFallback}
+      onReset={() => {}}
+      onError={(error) => {
+        captureError(
+          error instanceof Error ? error : new Error(String(error)),
+          { appId: componentName, source: "window" }
+        );
+      }}
+    >
       <Suspense fallback={<WindowSkeleton />}>
         <Component />
       </Suspense>

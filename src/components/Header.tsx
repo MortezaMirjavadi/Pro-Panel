@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Search, Clock, User, ChevronDown } from "lucide-react";
 import { useWindowStore } from "../store";
 import { useAuthStore } from "../store/authStore";
+import { trackEvent } from "../lib/TelemetryService";
 
 export default function Header() {
   const { setPaletteOpen, windows } = useWindowStore();
@@ -106,6 +107,7 @@ export default function Header() {
                     onClick={() => {
                       switchRole(role);
                       setRoleMenuOpen(false);
+                      trackEvent("ROLE_SWITCHED", { role });
                     }}
                     className={`w-full text-right px-3 py-1.5 text-xs transition-colors ${
                       user?.role === role

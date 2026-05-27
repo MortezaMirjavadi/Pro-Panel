@@ -4,6 +4,7 @@ import { X, AppWindow, Grid3x3, LayoutDashboard } from "lucide-react";
 import { useWindowStore } from "../store";
 import { useAuthStore } from "../store/authStore";
 import { featureRegistry } from "../lib/FeatureRegistry";
+import { trackEvent } from "../lib/TelemetryService";
 
 export default function CommandPalette() {
   const { isPaletteOpen, setPaletteOpen, windows, focusWindow, restoreWindow, openWindow } =
@@ -28,6 +29,7 @@ export default function CommandPalette() {
     }
     focusWindow(windowId);
     setPaletteOpen(false);
+    trackEvent("WINDOW_FOCUSED", { appId: windowId, source: "palette" });
   };
 
   /** Open a new window from the "Available Apps" group */
@@ -41,6 +43,7 @@ export default function CommandPalette() {
       componentName: app.id,
     });
     setPaletteOpen(false);
+    trackEvent("SEARCH_USED", { appId: app.id, action: "open" });
   };
 
   if (!isPaletteOpen) return null;

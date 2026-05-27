@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { WindowType, OpenWindowParams, WindowPosition, WindowSize } from "./types";
+import { trackEvent } from "../lib/TelemetryService";
 
 /** Default window size */
 const DEFAULT_SIZE: WindowSize = { width: 800, height: 500 };
@@ -121,6 +122,8 @@ export const useWindowStore = create<WindowStore>()(
             showDesktop: false,
           };
         });
+
+        trackEvent("WINDOW_OPENED", { appId: params.id, title: params.title });
       },
 
       closeWindow: (id: string) => {
@@ -273,6 +276,7 @@ export const useWindowStore = create<WindowStore>()(
 
       setTheme: (themeId: string) => {
         set({ theme: themeId });
+        trackEvent("THEME_CHANGED", { themeId });
       },
 
       setWallpaper: (url: string) => {
@@ -280,14 +284,13 @@ export const useWindowStore = create<WindowStore>()(
       },
 
       togglePin: (appId: string) => {
-        set((state) => {
-          const isPinned = state.pinnedApps.includes(appId);
-          return {
-            pinnedApps: isPinned
-              ? state.pinnedApps.filter((id) => id !== appId)
-              : [...state.pinnedApps, appId],
-          };
-        });
+        const wasPinned = get().pinnedApps.includes(appId);
+        set((state) => ({
+          pinnedApps: wasPinned
+            ? state.pinnedApps.filter((id) => id !== appId)
+            : [...state.pinnedApps, appId],
+        }));
+        trackEvent(wasPinned ? "APP_UNPINNED" : "APP_PINNED", { appId });
       },
 
       markWindowDirty: (id: string) => {
