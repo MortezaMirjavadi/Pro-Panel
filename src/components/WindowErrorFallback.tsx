@@ -1,7 +1,7 @@
 import { AlertTriangle, RefreshCw } from "lucide-react";
 
 interface WindowErrorFallbackProps {
-  error: Error;
+  error: unknown;
   resetErrorBoundary: () => void;
   title?: string;
 }
@@ -29,7 +29,7 @@ export default function WindowErrorFallback({
         </p>
 
         <p className="text-xs text-red-400/80 font-mono bg-red-500/10 rounded-lg px-3 py-2 mb-4 select-text direction-ltr text-left">
-          {error.message || "Unknown error"}
+          {error instanceof Error ? error.message || "Unknown error" : String(error)}
         </p>
 
         <button

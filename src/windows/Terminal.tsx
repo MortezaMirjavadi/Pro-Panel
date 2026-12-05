@@ -1,4 +1,3 @@
-import { Terminal as TerminalIcon } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 
 interface Line {

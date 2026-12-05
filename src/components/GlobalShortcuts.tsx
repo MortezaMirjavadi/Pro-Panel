@@ -1,6 +1,7 @@
 import { useHotkeys } from "react-hotkeys-hook";
 import { toast } from "sonner";
 import { useWindowStore } from "../store";
+import type { WorkspaceLayout } from "../store/types";
 
 /**
  * Invisible component that registers global keyboard shortcuts.
@@ -14,13 +15,24 @@ export default function GlobalShortcuts() {
     closeWindow,
     minimizeWindow,
     toggleShowDesktop,
+    applyLayout,
     windows,
   } = useWindowStore();
+
+  const runLayout = (layout: WorkspaceLayout) => {
+    const main = document.querySelector<HTMLElement>("main");
+    if (main) applyLayout(layout, { width: main.clientWidth, height: main.clientHeight });
+  };
 
   /** Ctrl+K / Cmd+K → Toggle command palette */
   useHotkeys("mod+k", (e) => {
     e.preventDefault();
     setPaletteOpen(!isPaletteOpen);
+  }, { enableOnFormTags: true });
+
+  /** Escape → Close command palette */
+  useHotkeys("escape", () => {
+    if (isPaletteOpen) setPaletteOpen(false);
   }, { enableOnFormTags: true });
 
   /** Alt+W → Close active window */
@@ -47,6 +59,25 @@ export default function GlobalShortcuts() {
     e.preventDefault();
     toggleShowDesktop();
     toast.info("نمایش دسکتاپ");
+  }, { enableOnFormTags: true });
+
+  /** Alt+Shift+1 / 2 / 3 → Split / Grid / Focus layouts */
+  useHotkeys("alt+shift+1", (e) => {
+    e.preventDefault();
+    runLayout("split");
+    toast.info("چیدمان دو ستونه اعمال شد");
+  }, { enableOnFormTags: true });
+
+  useHotkeys("alt+shift+2", (e) => {
+    e.preventDefault();
+    runLayout("grid");
+    toast.info("چیدمان شبکه‌ای اعمال شد");
+  }, { enableOnFormTags: true });
+
+  useHotkeys("alt+shift+3", (e) => {
+    e.preventDefault();
+    runLayout("focus");
+    toast.info("حالت تمرکز اعمال شد");
   }, { enableOnFormTags: true });
 
   return null;

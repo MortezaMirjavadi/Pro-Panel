@@ -28,7 +28,17 @@ export default function MillerColumnItem({
           ? "bg-desktop-accent/20 text-desktop-accent"
           : "hover:bg-desktop-border/40 text-desktop-text"
       }`}
+      role="option"
+      aria-selected={isSelected}
+      aria-label={item.title}
+      tabIndex={0}
       onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect();
+        }
+      }}
     >
       {/* Icon */}
       {Icon && <Icon className="w-4 h-4 shrink-0" />}
@@ -46,6 +56,8 @@ export default function MillerColumnItem({
           className={`p-0.5 rounded transition-colors opacity-0 group-hover:opacity-100 ${
             isPinned ? "!opacity-100 text-yellow-400" : "text-desktop-text-muted hover:text-yellow-400"
           }`}
+          aria-label={isPinned ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
+          aria-pressed={isPinned}
           title={isPinned ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
         >
           <Star className="w-3.5 h-3.5" fill={isPinned ? "currentColor" : "none"} />
