@@ -28,6 +28,11 @@ Thumbs.db
 npm-debug.log*
 pnpm-debug.log*
 
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+
 # TypeScript
 *.tsbuildinfo
 
