@@ -1,6 +1,6 @@
 import { useMemo, useState, useCallback, useRef, useEffect } from "react";
 import { AgGridReact } from "ag-grid-react";
-import type { GridApi, GridReadyEvent } from "ag-grid-community";
+import type { ColumnMenuTab } from "ag-grid-community";
 import {
   AllCommunityModule,
   ModuleRegistry,
@@ -18,7 +18,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 function getGridCssVars(themeId: string): React.CSSProperties {
   const theme = getThemeById(themeId);
   const c = theme.colors;
-  const isDark = !["arctic"].includes(themeId);
+  const isDark = theme.mode === "dark";
 
   return {
     "--ag-background-color": c["--color-bg"],
@@ -47,7 +47,7 @@ function getGridCssVars(themeId: string): React.CSSProperties {
 
 // ── Build AG Grid theme object ──
 function buildGridTheme(themeId: string) {
-  const isDark = !["arctic"].includes(themeId);
+  const isDark = getThemeById(themeId).mode === "dark";
   const base = themeQuartz.withParams({
     fontFamily: "inherit",
     fontSize: "13px",
@@ -196,7 +196,7 @@ export default function DataGrid() {
   const defaultColDef = useMemo(() => ({
     resizable: true,
     suppressMovable: false,
-    menuTabs: ["filterMenuTab", "generalMenuTab"] as string[],
+    menuTabs: ["filterMenuTab", "generalMenuTab"] as ColumnMenuTab[],
   }), []);
 
   // Recalculate columns when the container resizes (sidebar toggle, window resize)

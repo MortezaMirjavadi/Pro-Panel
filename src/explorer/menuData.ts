@@ -36,6 +36,37 @@ import {
   Mail,
   Phone,
   Map,
+  Wallet,
+  Landmark,
+  Receipt,
+  Warehouse,
+  HandCoins,
+  Briefcase,
+  ClipboardList,
+  Calculator,
+  BookOpen,
+  Truck,
+  Scale,
+  Banknote,
+  Layers,
+  Target,
+  CircleDollarSign,
+  PiggyBank,
+  Building2,
+  Store,
+  Archive,
+  Package2,
+  Boxes,
+  FolderKanban,
+  UsersRound,
+  UserRound,
+  SquarePen,
+  ShieldCheck,
+  FileSearch,
+  Keyboard,
+  SlidersHorizontal,
+  Tags,
+  ReceiptText,
 } from "lucide-react";
 import type { MenuItem } from "./types";
 
@@ -122,6 +153,13 @@ export const menuData: MenuItem[] = [
         icon: UserPlus,
         componentName: "Users",
         allowedRoles: ["ADMIN", "EDITOR"],
+      },
+      {
+        // Wide, short dialog: movable + resizable (420×300 – 640×460)
+        id: "tag-editor",
+        title: "ویرایشگر برچسب",
+        icon: Tags,
+        componentName: "TagEditor",
       },
     ],
   },
@@ -288,6 +326,13 @@ export const menuData: MenuItem[] = [
             icon: FileText,
             componentName: "Settings",
           },
+          {
+            // Tall, narrow dialog: movable + resizable (320×420 – 460×760)
+            id: "properties-panel",
+            title: "پنل خصوصیات",
+            icon: SlidersHorizontal,
+            componentName: "PropertiesPanel",
+          },
         ],
       },
       {
@@ -295,6 +340,13 @@ export const menuData: MenuItem[] = [
         title: "اعلان‌ها",
         icon: Bell,
         componentName: "Settings",
+      },
+      {
+        // Fixed-size dialog (480×420) listing global shortcuts
+        id: "shortcut-sheet",
+        title: "میانبرهای صفحه‌کلید",
+        icon: Keyboard,
+        componentName: "ShortcutSheet",
       },
       {
         id: "settings-security",
@@ -473,6 +525,263 @@ export const menuData: MenuItem[] = [
         icon: Map,
         componentName: "Messages",
       },
+    ],
+  },
+
+  // ── Accounting (branch) ──
+  {
+    id: "accounting",
+    title: "حسابداری",
+    icon: Calculator,
+    children: [
+      {
+        id: "acc-journal",
+        title: "اسناد حسابداری",
+        icon: BookOpen,
+        componentName: "DataGrid",
+      },
+      {
+        // Opens as a blocking modal (role: "modal")
+        id: "quick-entry",
+        title: "ثبت سریع سند",
+        icon: SquarePen,
+        componentName: "QuickEntry",
+      },
+      {
+        id: "acc-ledger",
+        title: "دفتر کل",
+        icon: BookOpen,
+        componentName: "DataGrid",
+      },
+      {
+        id: "acc-trial",
+        title: "تراز آزمایشی",
+        icon: Scale,
+        componentName: "Analytics",
+      },
+      {
+        id: "acc-chart",
+        title: "کدینگ حساب‌ها",
+        icon: Layers,
+        children: [
+          { id: "chart-assets", title: "دارایی‌ها", icon: Wallet, componentName: "DataGrid" },
+          { id: "chart-liabilities", title: "بدهی‌ها", icon: Receipt, componentName: "DataGrid" },
+          { id: "chart-equity", title: "سرمایه", icon: PiggyBank, componentName: "DataGrid" },
+          { id: "chart-revenue", title: "درآمدها", icon: TrendingUp, componentName: "DataGrid" },
+          { id: "chart-expense", title: "هزینه‌ها", icon: Receipt, componentName: "DataGrid" },
+        ],
+      },
+      {
+        id: "acc-statements",
+        title: "صورت‌های مالی",
+        icon: PieChart,
+        children: [
+          { id: "stmt-balance", title: "ترازنامه", icon: Scale, componentName: "Analytics" },
+          { id: "stmt-income", title: "سود و زیان", icon: TrendingUp, componentName: "Analytics" },
+          { id: "stmt-cashflow", title: "جریان وجوه نقد", icon: Activity, componentName: "Analytics" },
+        ],
+      },
+    ],
+  },
+
+  // ── Treasury (branch) ──
+  {
+    id: "treasury",
+    title: "خزانه‌داری",
+    icon: Landmark,
+    children: [
+      { id: "trs-wallets", title: "کیسه‌های نقدی", icon: Wallet, componentName: "FileManager" },
+      { id: "trs-banks", title: "حساب‌های بانکی", icon: Landmark, componentName: "DataGrid" },
+      { id: "trs-petty", title: "تنخواه گردان", icon: HandCoins, componentName: "DataGrid" },
+      { id: "trs-cashflow", title: "جریان نقدی", icon: Activity, componentName: "Analytics" },
+      {
+        id: "trs-payments",
+        title: "پرداخت‌ها",
+        icon: Banknote,
+        children: [
+          { id: "pay-out", title: "پرداخت به تأمین‌کنندگان", icon: Banknote, componentName: "DataGrid" },
+          { id: "pay-in", title: "دریافت از مشتریان", icon: CircleDollarSign, componentName: "DataGrid" },
+          {
+            // Fixed-size confirmation modal (440×280)
+            id: "confirm-action",
+            title: "تأیید پرداخت",
+            icon: ShieldCheck,
+            componentName: "ConfirmAction",
+          },
+          {
+            // Movable but locked-size dialog (640×480, resizing disabled)
+            id: "invoice-preview",
+            title: "پیش‌نمایش فاکتور",
+            icon: ReceiptText,
+            componentName: "InvoicePreview",
+          },
+        ],
+      },
+    ],
+  },
+
+  // ── Inventory (branch) ──
+  {
+    id: "inventory",
+    title: "انبار و موجودی",
+    icon: Warehouse,
+    children: [
+      { id: "inv-items", title: "کالاها و گروه‌ها", icon: Package2, componentName: "DataGrid" },
+      { id: "inv-warehouses", title: "انبارها", icon: Warehouse, componentName: "FileManager" },
+      { id: "inv-transfers", title: "انتقال بین انبارها", icon: Boxes, componentName: "DataGrid" },
+      {
+        id: "inv-count",
+        title: "انبارگردانی",
+        icon: ClipboardList,
+        children: [
+          { id: "count-sheets", title: "برگه‌های شمارش", icon: ClipboardList, componentName: "DataGrid" },
+          { id: "count-diff", title: "مغایرت‌ها", icon: Scale, componentName: "Analytics" },
+        ],
+      },
+      { id: "inv-reorder", title: "نقطه سفارش", icon: Target, componentName: "Analytics" },
+    ],
+  },
+
+  // ── Human Resources (branch) ──
+  {
+    id: "hr",
+    title: "منابع انسانی",
+    icon: UsersRound,
+    children: [
+      { id: "hr-employees", title: "پرسنل", icon: UserRound, componentName: "DataGrid" },
+      { id: "hr-attendance", title: "حضور و غیاب", icon: Activity, componentName: "Analytics" },
+      { id: "hr-leave", title: "مرخصی‌ها", icon: Calendar, componentName: "Calendar" },
+      { id: "hr-contracts", title: "قراردادها", icon: FileText, componentName: "FileManager" },
+      {
+        id: "hr-org",
+        title: "چارت سازمانی",
+        icon: Building2,
+        children: [
+          { id: "org-units", title: "واحدهای سازمانی", icon: Building2, componentName: "DataGrid" },
+          { id: "org-positions", title: "عنوان‌های شغلی", icon: Briefcase, componentName: "DataGrid" },
+        ],
+      },
+    ],
+  },
+
+  // ── Payroll (branch) ──
+  {
+    id: "payroll",
+    title: "حقوق و دستمزد",
+    icon: HandCoins,
+    children: [
+      { id: "pay-runs", title: "لیست‌های حقوق", icon: ClipboardList, componentName: "DataGrid" },
+      { id: "pay-slips", title: "فیش حقوقی", icon: FileText, componentName: "FileManager" },
+      { id: "pay-deductions", title: "کسورات و مزایا", icon: Calculator, componentName: "Settings" },
+      { id: "pay-tax", title: "مالیات حقوق", icon: Receipt, componentName: "Analytics" },
+    ],
+  },
+
+  // ── Projects (branch) ──
+  {
+    id: "projects",
+    title: "پروژه‌ها",
+    icon: FolderKanban,
+    children: [
+      { id: "prj-list", title: "فهرست پروژه‌ها", icon: FolderKanban, componentName: "DataGrid" },
+      { id: "prj-tasks", title: "وظایف", icon: ClipboardList, componentName: "DataGrid" },
+      { id: "prj-timesheets", title: "تایم‌شیت‌ها", icon: Calendar, componentName: "Calendar" },
+      { id: "prj-milestones", title: "نقاط عطف", icon: Target, componentName: "Analytics" },
+      { id: "prj-budget", title: "بودجه پروژه", icon: CircleDollarSign, componentName: "Analytics" },
+    ],
+  },
+
+  // ── Sales (branch) ──
+  {
+    id: "sales",
+    title: "فروش و بازاریابی",
+    icon: Store,
+    children: [
+      { id: "sales-customers", title: "مشتریان", icon: Users, componentName: "Users" },
+      { id: "sales-quotes", title: "پیش‌فاکتورها", icon: FileText, componentName: "FileManager" },
+      { id: "sales-invoices", title: "فاکتورها", icon: Receipt, componentName: "DataGrid" },
+      { id: "sales-returns", title: "مرجوعی‌ها", icon: Archive, componentName: "DataGrid" },
+      { id: "sales-targets", title: "اهداف فروش", icon: Target, componentName: "Analytics" },
+    ],
+  },
+
+  // ── Procurement (branch) ──
+  {
+    id: "procurement",
+    title: "خرید و تأمین",
+    icon: Truck,
+    children: [
+      { id: "prc-suppliers", title: "تأمین‌کنندگان", icon: Building2, componentName: "Users" },
+      { id: "prc-orders", title: "سفارش‌های خرید", icon: Truck, componentName: "DataGrid" },
+      { id: "prc-receipts", title: "رسید کالا", icon: Package2, componentName: "DataGrid" },
+      { id: "prc-rfq", title: "استعلام بها", icon: FileText, componentName: "FileManager" },
+    ],
+  },
+
+  // ── Fixed Assets (branch) ──
+  {
+    id: "assets",
+    title: "دارایی‌های ثابت",
+    icon: Building2,
+    children: [
+      { id: "ast-register", title: "ثبت دارایی‌ها", icon: Building2, componentName: "DataGrid" },
+      { id: "ast-depreciation", title: "استهلاک", icon: Calculator, componentName: "Analytics" },
+      { id: "ast-maintenance", title: "نگهداری و تعمیر", icon: Settings, componentName: "FileManager" },
+      { id: "ast-disposal", title: "واگذاری", icon: Archive, componentName: "DataGrid" },
+    ],
+  },
+
+  // ── Reports (branch) ──
+  {
+    id: "reports",
+    title: "گزارش‌ها و تحلیل",
+    icon: BarChart3,
+    children: [
+      { id: "rep-financial", title: "گزارش‌های مالی", icon: PieChart, componentName: "Analytics" },
+      {
+        // Resizable dialog with min/max limits (640×420 – 900×640)
+        id: "report-preview",
+        title: "پیش‌نمایش گزارش",
+        icon: FileSearch,
+        componentName: "ReportPreview",
+      },
+      { id: "rep-sales", title: "گزارش فروش", icon: TrendingUp, componentName: "Analytics" },
+      { id: "rep-inventory", title: "گزارش انبار", icon: Warehouse, componentName: "Analytics" },
+      { id: "rep-hr", title: "گزارش منابع انسانی", icon: UsersRound, componentName: "Analytics" },
+      {
+        id: "rep-custom",
+        title: "گزارش‌ساز",
+        icon: Layers,
+        children: [
+          { id: "rep-builder", title: "ساخت گزارش", icon: Target, componentName: "DataGrid" },
+          { id: "rep-saved", title: "گزارش‌های ذخیره‌شده", icon: Archive, componentName: "FileManager" },
+        ],
+      },
+    ],
+  },
+
+  // ── CRM (branch) ──
+  {
+    id: "crm",
+    title: "ارتباط با مشتری",
+    icon: UsersRound,
+    children: [
+      { id: "crm-leads", title: "سرنخ‌ها", icon: Target, componentName: "DataGrid" },
+      { id: "crm-opportunities", title: "فرصت‌های فروش", icon: TrendingUp, componentName: "Analytics" },
+      { id: "crm-activities", title: "فعالیت‌ها", icon: Calendar, componentName: "Calendar" },
+      { id: "crm-campaigns", title: "کمپین‌ها", icon: MessageSquare, componentName: "Messages" },
+    ],
+  },
+
+  // ── Support (branch) ──
+  {
+    id: "support",
+    title: "پشتیبانی",
+    icon: CircleDollarSign,
+    children: [
+      { id: "sup-tickets", title: "تیکت‌ها", icon: MessageSquare, componentName: "Messages" },
+      { id: "sup-kb", title: "پایگاه دانش", icon: BookOpen, componentName: "FileManager" },
+      { id: "sup-sla", title: "توافقنامه سطح خدمات", icon: ClipboardList, componentName: "DataGrid" },
     ],
   },
 ];

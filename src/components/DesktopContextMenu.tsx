@@ -24,13 +24,12 @@ export default function DesktopContextMenu({ children }: DesktopContextMenuProps
   ];
 
   return (
-    <ContextMenu.Root>
+    <ContextMenu.Root dir="rtl">
       <ContextMenu.Trigger asChild>{children}</ContextMenu.Trigger>
 
       <ContextMenu.Portal>
         <ContextMenu.Content
-          className="min-w-[200px] bg-desktop-surface border border-desktop-border rounded-xl p-1.5 shadow-xl z-[9999]"
-          dir="rtl"
+          className="min-w-[200px] bg-desktop-surface border border-desktop-border rounded-xl p-1.5 shadow-panel z-[9999] animate-menu-in"
         >
           {/* Show Desktop */}
           <ContextMenu.Item
@@ -71,9 +70,8 @@ export default function DesktopContextMenu({ children }: DesktopContextMenuProps
 
             <ContextMenu.Portal>
               <ContextMenu.SubContent
-                className="min-w-[180px] bg-desktop-surface border border-desktop-border rounded-xl p-1.5 shadow-xl z-[9999]"
+                className="min-w-[180px] bg-desktop-surface border border-desktop-border rounded-xl p-1.5 shadow-panel z-[9999]"
                 sideOffset={4}
-                dir="rtl"
               >
                 {wallpapers.map((wp) => (
                   <ContextMenu.Item

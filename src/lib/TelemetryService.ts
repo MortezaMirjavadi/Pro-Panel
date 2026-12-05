@@ -10,7 +10,13 @@ export type TelemetryEventName =
   | "APP_UNPINNED"
   | "SEARCH_USED"
   | "THEME_CHANGED"
-  | "ROLE_SWITCHED";
+  | "ROLE_SWITCHED"
+  | "DRAG_OPACITY_CHANGED"
+  | "WINDOW_SNAPPED"
+  | "LAYOUT_APPLIED"
+  | "LAYOUT_RESTORED"
+  | "WORKSPACE_SAVED"
+  | "WORKSPACE_LOADED";
 
 export interface TelemetryPayload {
   [key: string]: string | number | boolean | undefined;
